@@ -52,7 +52,7 @@ describe('savings pool helpers', () => {
     const seats = rotation(parseSavingsPool(nativePool()));
 
     expect(seats.map((seat) => seat.paysOnRound)).toEqual([0, 1, 2]);
-    expect(seats[1].member).toBe(MEMBER_B);
+    expect(seats[1]?.member).toBe(MEMBER_B);
   });
 
   it('ends the current round one period after the previous one', () => {
