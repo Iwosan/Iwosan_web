@@ -7,6 +7,7 @@ Next.js frontend for Iwosan.
 - **Buy, sell and rent medical equipment**: wheelchairs, oxygen concentrators, hospital beds, diagnostic devices.
 - **Buy orthodox and native drugs**: pharmaceutical drugs and traditional/herbal medicine, each listed with its regulatory number (e.g. NAFDAC).
 - **Hire medical personnel**: nurses, doctors, lab scientists and caregivers, by the day or shift, with licences verified.
+- **Train personnel**: short courses with a quiz and a certificate in selling medical equipment, selling orthodox and native drugs safely, and first aid for common diseases and emergencies.
 
 Payments are held in a Soroban escrow contract and released to the seller only when the buyer confirms delivery or service. Disputes are resolved by the Iwosan verification desk.
 
@@ -20,6 +21,7 @@ Payments are held in a Soroban escrow contract and released to the seller only w
 | Hard to find vetted medical staff quickly | Personnel listings are hire-only and need a verified practising licence |
 | Paying strangers upfront is risky | Stellar escrow: funds release only on confirmation, refund otherwise |
 | Slow, costly cross-border payment | Settlement in USDC/XLM on Stellar in seconds, at low fees |
+| Sellers and staff without training put patients at risk | Training courses and expiring certificates in equipment sales, drug sales and first aid, recorded on Stellar |
 
 The existing clinical modules (records, appointments, pharmacy, lab, telemedicine) remain and support the marketplace.
 
@@ -33,6 +35,7 @@ Planned frontend work (full plan in [docs/STELLAR_ROADMAP.md](docs/STELLAR_ROADM
 - **Drug safety:** scan-to-verify drug batch page ([#6](https://github.com/Iwosan/Iwosan_web/issues/6))
 - **Funding care:** treatment crowdfunding ([#8](https://github.com/Iwosan/Iwosan_web/issues/8)), ajo/esusu savings groups ([#9](https://github.com/Iwosan/Iwosan_web/issues/9))
 - **Local experience:** prices in NGN/USDC/XLM, plus Yoruba, Hausa and Igbo ([#11](https://github.com/Iwosan/Iwosan_web/issues/11))
+- **Training:** course catalogue, lessons and quiz ([#42](https://github.com/Iwosan/Iwosan_web/issues/42)), shareable certificate pages ([#43](https://github.com/Iwosan/Iwosan_web/issues/43)), trainer course editor ([#44](https://github.com/Iwosan/Iwosan_web/issues/44)), "trained" badges on listings ([#45](https://github.com/Iwosan/Iwosan_web/issues/45)), offline lessons and local languages ([#46](https://github.com/Iwosan/Iwosan_web/issues/46))
 
 The marketplace UI lives at `/marketplace` (`src/app/marketplace/page.tsx`).
 
