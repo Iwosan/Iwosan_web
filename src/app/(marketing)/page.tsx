@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ShieldCheck,
@@ -127,6 +128,38 @@ const roles = [
       'Certificates and rewards for top trainees',
     ],
     cta: 'Start learning',
+    href: '/training',
+  },
+];
+
+// Photos from Unsplash (free to use under the Unsplash License).
+const categories = [
+  {
+    title: 'Medical Equipment',
+    body: 'Wheelchairs, oxygen concentrators and hospital beds to buy or rent.',
+    image: '/images/home/equipment.jpg',
+    alt: 'A woman helping an elderly man walk with a wheelchair',
+    href: '/marketplace',
+  },
+  {
+    title: 'Medicines',
+    body: 'Orthodox and native medicines with batch authenticity checks.',
+    image: '/images/home/medicines.jpg',
+    alt: 'Blister packs of tablets and capsules',
+    href: '/marketplace',
+  },
+  {
+    title: 'Healthcare Professionals',
+    body: 'Hire licence-verified nurses, doctors and caregivers.',
+    image: '/images/home/professionals.jpg',
+    alt: 'A healthcare worker in blue scrubs with a stethoscope',
+    href: '/marketplace',
+  },
+  {
+    title: 'Training & First Aid',
+    body: 'Learn first aid and safe selling, and earn a certificate.',
+    image: '/images/home/training.jpg',
+    alt: 'A trainee practising CPR chest compressions on a manikin',
     href: '/training',
   },
 ];
@@ -374,7 +407,27 @@ export default function HomePage() {
                   background: 'radial-gradient(ellipse, rgba(0,200,150,0.08) 0%, transparent 70%)',
                 }}
               />
-              <div className="relative">
+              <div
+                className="hidden lg:block absolute -top-10 -right-10 w-[62%] h-[78%] rounded-2xl overflow-hidden shadow-card-lg"
+                style={{ border: '1px solid rgba(255,255,255,0.08)' }}
+              >
+                <Image
+                  src="/images/home/hero-doctor.jpg"
+                  alt="A doctor with a stethoscope using a smartphone"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 30vw, 0px"
+                  className="object-cover"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(to bottom left, transparent 40%, var(--bg-base) 100%)',
+                  }}
+                />
+              </div>
+              <div className="relative lg:mt-24 lg:mr-16">
                 <MockDashboard />
                 {/* Floating badge */}
                 <div
@@ -452,6 +505,60 @@ export default function HomePage() {
                 <p className="text-sm font-semibold text-text-1 mb-0.5">{s.label}</p>
                 <p className="text-xs text-text-3">{s.sub}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Categories ─────────────────────────────────────────────── */}
+      <section className="pt-24 px-5 sm:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="eyebrow mb-3">Shop by Category</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-1">
+                Everything healthcare, in one marketplace
+              </h2>
+            </div>
+            <Link
+              href="/marketplace"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold"
+              style={{ color: '#00C896' }}
+            >
+              View all <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {categories.map((c) => (
+              <Link
+                key={c.title}
+                href={c.href}
+                className="group relative block h-72 rounded-[14px] overflow-hidden"
+                style={{ border: '1px solid rgba(255,255,255,0.07)' }}
+              >
+                <Image
+                  src={c.image}
+                  alt={c.alt}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 55%, transparent 100%)',
+                  }}
+                />
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <h3 className="text-base font-semibold text-white mb-1 flex items-center gap-1.5">
+                    {c.title}
+                    <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  </h3>
+                  <p className="text-sm text-white/80 leading-relaxed">{c.body}</p>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -616,9 +723,9 @@ export default function HomePage() {
         className="py-20 px-5 sm:px-8"
         style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
       >
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto">
           <div
-            className="relative rounded-2xl p-12 overflow-hidden"
+            className="relative grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden"
             style={{ background: 'var(--bg-card)', border: '1px solid rgba(0,200,150,0.15)' }}
           >
             <div
@@ -628,16 +735,16 @@ export default function HomePage() {
                   'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,200,150,0.07) 0%, transparent 60%)',
               }}
             />
-            <div className="relative">
+            <div className="relative p-10 sm:p-12 text-center lg:text-left flex flex-col justify-center">
               <p className="eyebrow mb-4">Join Iwosan</p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-1 mb-4">
                 A healthier community. A smarter marketplace.
               </h2>
-              <p className="text-text-2 text-base leading-relaxed mb-8 max-w-md mx-auto">
+              <p className="text-text-2 text-base leading-relaxed mb-8 max-w-md mx-auto lg:mx-0">
                 More opportunities for everyone: buy, sell, hire, learn and save, with every payment
                 protected by Stellar escrow.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
                 <Link
                   href="/login"
                   className="btn-primary rounded-[10px] px-7 py-3 text-sm w-full sm:w-auto"
@@ -652,6 +759,15 @@ export default function HomePage() {
                   Explore Marketplace
                 </Link>
               </div>
+            </div>
+            <div className="relative h-64 lg:h-auto min-h-[320px]">
+              <Image
+                src="/images/home/pharmacy.jpg"
+                alt="A pharmacist explaining a prescription to a customer"
+                fill
+                sizes="(min-width: 1024px) 576px, 100vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
