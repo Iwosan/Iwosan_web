@@ -19,30 +19,30 @@ function TwitterIcon({ className }: { className?: string }) {
 
 const cols = [
   {
-    title: 'Product',
+    title: 'Marketplace',
+    links: [
+      { label: 'Browse Marketplace', href: '/marketplace' },
+      { label: 'Verify a Drug', href: '/verify' },
+      { label: 'My Orders', href: '/orders' },
+      { label: 'Wallet', href: '/wallet' },
+    ],
+  },
+  {
+    title: 'Learn & Grow',
+    links: [
+      { label: 'Training & Certificates', href: '/training' },
+      { label: 'Health Savings', href: '/savings' },
+      { label: 'Health Campaigns', href: '/campaigns' },
+      { label: 'Appointments', href: '/appointments' },
+    ],
+  },
+  {
+    title: 'Iwosan',
     links: [
       { label: 'Features', href: '/#features' },
       { label: 'How It Works', href: '/#how-it-works' },
-      { label: 'Network', href: '/#stats' },
-      { label: 'Security', href: '/security' },
-    ],
-  },
-  {
-    title: 'Developers',
-    links: [
-      { label: 'Documentation', href: '/docs' },
-      { label: 'API Reference', href: '/docs/api' },
-      { label: 'Smart Contracts', href: '/docs/contracts' },
-      { label: 'GitHub', href: 'https://github.com' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'About', href: '/about' },
-      { label: 'Blog', href: '/blog' },
-      { label: 'Privacy Policy', href: '/privacy' },
-      { label: 'Terms', href: '/terms' },
+      { label: 'Join Iwosan', href: '/login' },
+      { label: 'GitHub', href: 'https://github.com/Iwosan' },
     ],
   },
 ];
@@ -71,11 +71,11 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-text-2 text-sm leading-relaxed max-w-[200px]">
-              Sovereign health records on the Stellar blockchain. No passwords. No middlemen.
+              A healthier community. A smarter marketplace. More opportunities for everyone.
             </p>
             <div className="flex items-center gap-2 mt-5">
               {[
-                { icon: GithubIcon, href: 'https://github.com' },
+                { icon: GithubIcon, href: 'https://github.com/Iwosan' },
                 { icon: TwitterIcon, href: 'https://twitter.com' },
               ].map(({ icon: Icon, href }) => (
                 <a
