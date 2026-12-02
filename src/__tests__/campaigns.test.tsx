@@ -114,7 +114,9 @@ describe('campaign helpers', () => {
   });
 
   it('refuses a zero donation', () => {
-    expect(() => donateToCampaign(campaign(), '0')).toThrow(/greater than zero/i);
+    expect(() => donateToCampaign(campaign({ deadline: '2999-01-01T00:00:00Z' }), '0')).toThrow(
+      /greater than zero/i,
+    );
   });
 });
 

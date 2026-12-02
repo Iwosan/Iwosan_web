@@ -2,129 +2,132 @@ import Link from 'next/link';
 import {
   ShieldCheck,
   Zap,
-  Globe2,
-  Lock,
-  FileText,
-  Users,
   ArrowRight,
   CheckCircle2,
   Activity,
   Stethoscope,
-  Hospital,
   User,
   ChevronRight,
   Server,
+  Package,
+  Pill,
+  GraduationCap,
+  HeartHandshake,
+  Store,
 } from 'lucide-react';
 
 /* ─── Data ─────────────────────────────────────────────────────────── */
 const features = [
   {
+    icon: Package,
+    title: 'Medical Equipment',
+    description:
+      'Buy, rent by the day, or rent-to-own wheelchairs, oxygen concentrators, hospital beds and diagnostic devices from verified sellers.',
+  },
+  {
+    icon: Pill,
+    title: 'Orthodox & Native Medicines',
+    description:
+      'Order NAFDAC-registered drugs and traditional medicines. Scan the QR code on a pack to check that its batch is genuine and not recalled.',
+  },
+  {
+    icon: Stethoscope,
+    title: 'Healthcare Professionals',
+    description:
+      'Hire nurses, doctors, lab scientists and caregivers by the day or shift. Practising licences are verified before they can be hired.',
+  },
+  {
     icon: ShieldCheck,
-    title: 'Sovereign Data Ownership',
+    title: 'Escrow-Protected Payments',
     description:
-      'Patients fully own their medical data. No third-party can access, sell, or modify records without explicit on-chain consent.',
+      'Your payment is held in Stellar escrow and released to the seller when you confirm delivery, with dispute resolution if something goes wrong.',
   },
   {
-    icon: Lock,
-    title: 'End-to-End Encryption',
+    icon: GraduationCap,
+    title: 'Training & Certificates',
     description:
-      'Records are cryptographically secured. Only parties holding the correct keys can decrypt and read sensitive health data.',
+      'Learn first aid and how to sell equipment and drugs safely. Pass the quiz to earn a certificate that employers and buyers can verify.',
   },
   {
-    icon: Zap,
-    title: 'Instant Finality',
+    icon: HeartHandshake,
+    title: 'Community Health Finance',
     description:
-      "Stellar's 3–5 second settlement ensures instant credential verification and real-time access grants across the network.",
-  },
-  {
-    icon: Globe2,
-    title: 'Global Interoperability',
-    description:
-      'Share records across hospitals and specialists worldwide — no fax machines, no manual paperwork, no re-keying data.',
-  },
-  {
-    icon: FileText,
-    title: 'Immutable Audit Trail',
-    description:
-      'Every access event is permanently recorded on-chain. Full transparency into who viewed or modified your data and when.',
-  },
-  {
-    icon: Users,
-    title: 'Role-Based Access Control',
-    description:
-      'Granular permissions for patients, doctors, hospitals, and admins. Time-limited grants revocable at any moment.',
+      'Save together in ajo/esusu health savings groups, or raise money for treatment with donations paid directly to the hospital.',
   },
 ];
 
 const stats = [
-  { value: '3–5s', label: 'Transaction Finality', sub: 'On Stellar Network' },
-  { value: '100%', label: 'Data Sovereignty', sub: 'Patient-Controlled' },
-  { value: '$0.00001', label: 'Cost Per Operation', sub: 'Near-Zero Fees' },
-  { value: '99.99%', label: 'Network Uptime', sub: 'Stellar Guarantee' },
+  { value: '3–5s', label: 'Payment Settlement', sub: 'On the Stellar network' },
+  { value: '3', label: 'Ways to Pay', sub: 'Naira, USDC or XLM' },
+  { value: '$0.00001', label: 'Network Fee', sub: 'Per payment' },
+  { value: '24/7', label: 'Drug Batch Checks', sub: 'Scan a pack to verify it' },
 ];
 
 const steps = [
   {
     n: '01',
-    title: 'Connect Your Wallet',
-    body: 'Link Freighter, xBull, or LOBSTR to create your sovereign identity. No email, no password.',
+    title: 'Create your account',
+    body: 'Sign in with your Stellar wallet, or create a passkey wallet with your fingerprint or face ID.',
   },
   {
     n: '02',
-    title: 'Choose Your Role',
-    body: 'Register as Patient, Doctor, or Hospital. Your role shapes your dashboard and capabilities.',
+    title: 'Discover',
+    body: 'Browse medical equipment, medicines, healthcare professionals, services and courses.',
   },
   {
     n: '03',
-    title: 'Manage Records Securely',
-    body: 'Upload, share, and control medical records. Grant time-limited access to any provider.',
+    title: 'Buy, rent, hire or enroll',
+    body: 'Pay in naira, USDC or XLM. Your payment is held in escrow while the order progresses.',
   },
   {
     n: '04',
-    title: 'Verify Everything On-Chain',
-    body: 'Every action is recorded on Stellar. Audit your complete history with cryptographic proof.',
+    title: 'Confirm and complete',
+    body: 'Confirm delivery to release the payment, or open a dispute if something is wrong.',
   },
 ];
 
 const roles = [
   {
     icon: User,
-    title: 'Patient',
+    title: 'Patients & Buyers',
     description:
-      'Own and control your complete medical history. Share records with providers exactly on your terms.',
+      'Find trusted healthcare products, professionals and services, and pay with escrow protection.',
     items: [
-      'View & download records',
-      'Grant / revoke access',
-      'Track access history',
-      'Manage appointments',
+      'Verified sellers and professionals',
+      'Check drug batches before you buy',
+      'Pay in naira, USDC or XLM',
+      'Health savings and crowdfunding',
     ],
-    href: '/login?role=patient',
+    cta: 'Explore the marketplace',
+    href: '/marketplace',
+  },
+  {
+    icon: Store,
+    title: 'Sellers & Pharmacies',
+    description:
+      'Sell or rent medical equipment and eligible healthcare products to customers across Nigeria.',
+    items: [
+      'List equipment, orthodox and native drugs',
+      'Sell, rent or rent-to-own',
+      'Get paid in seconds on delivery',
+      'Build trust with verification badges',
+    ],
+    cta: 'Start selling',
+    href: '/login',
   },
   {
     icon: Stethoscope,
-    title: 'Doctor',
+    title: 'Professionals & Learners',
     description:
-      'Access authorized patient records securely. Update diagnoses and treatment plans in real-time.',
+      'Offer your services, get hired by clinics and families, and grow your skills with certified training.',
     items: [
-      'View authorized records',
-      'Add diagnoses & notes',
-      'Request access',
-      'Patient scheduling',
+      'Get hired by the day or shift',
+      'Licence verification',
+      'First aid and sales courses',
+      'Certificates and rewards for top trainees',
     ],
-    href: '/login?role=doctor',
-  },
-  {
-    icon: Hospital,
-    title: 'Hospital',
-    description:
-      "Manage your institution's medical data pipeline with enterprise-grade access controls.",
-    items: [
-      'Department permissions',
-      'Staff credentials',
-      'Compliance reporting',
-      'Bulk management',
-    ],
-    href: '/login?role=hospital',
+    cta: 'Start learning',
+    href: '/training',
   },
 ];
 
@@ -182,7 +185,7 @@ function MockDashboard() {
               Overview
             </span>
           </div>
-          {['Records', 'Access', 'Calendar', 'Activity'].map((item) => (
+          {['Marketplace', 'Orders', 'Wallet', 'Training'].map((item) => (
             <div key={item} className="flex items-center gap-1.5 px-2 py-1.5 rounded-md">
               <div className="w-2.5 h-2.5 rounded-sm" style={{ background: 'var(--bg-inset)' }} />
               <span className="text-[10px]" style={{ color: 'var(--text-3)' }}>
@@ -197,9 +200,9 @@ function MockDashboard() {
           {/* Stat cards */}
           <div className="grid grid-cols-3 gap-2 mb-3">
             {[
-              { label: 'Records', val: '24', up: true },
-              { label: 'Doctors', val: '3', up: null },
-              { label: 'Access', val: '7', up: false },
+              { label: 'Orders', val: '12', up: true },
+              { label: 'In escrow', val: '₦480k', up: null },
+              { label: 'Courses', val: '3', up: true },
             ].map((s) => (
               <div
                 key={s.label}
@@ -219,7 +222,7 @@ function MockDashboard() {
                       key={i}
                       className="rounded-sm flex-1"
                       style={{
-                        height: `${4 + Math.sin(i * 1.3 + (s.val === '24' ? 0 : 1)) * 3}px`,
+                        height: `${4 + Math.sin(i * 1.3 + (s.val === '12' ? 0 : 1)) * 3}px`,
                         background:
                           s.up === true
                             ? 'rgba(0,200,150,0.5)'
@@ -234,7 +237,7 @@ function MockDashboard() {
             ))}
           </div>
 
-          {/* Records list */}
+          {/* Orders list */}
           <div
             className="rounded-lg overflow-hidden"
             style={{ border: '1px solid rgba(255,255,255,0.06)' }}
@@ -246,13 +249,13 @@ function MockDashboard() {
                 borderBottom: '1px solid rgba(255,255,255,0.06)',
               }}
             >
-              <span className="text-[10px] font-semibold text-white">Recent Records</span>
-              <div className="badge-green text-[9px] px-1.5 py-0.5">4 verified</div>
+              <span className="text-[10px] font-semibold text-white">Recent Orders</span>
+              <div className="badge-green text-[9px] px-1.5 py-0.5">Escrow protected</div>
             </div>
             {[
-              { type: 'Blood Test Results', doc: 'Dr. Smith', status: 'verified' },
-              { type: 'MRI Scan Report', doc: 'Dr. Wilson', status: 'verified' },
-              { type: 'Prescription', doc: 'Dr. Smith', status: 'pending' },
+              { type: 'Oxygen concentrator', doc: 'Lagos · ₦350,000', status: 'released' },
+              { type: 'Amoxicillin 500mg', doc: 'Abuja · ₦4,500', status: 'released' },
+              { type: 'Nurse, night shift', doc: 'Kano · ₦25,000', status: 'in escrow' },
             ].map((r, i) => (
               <div
                 key={i}
@@ -271,11 +274,11 @@ function MockDashboard() {
                 <div className="flex items-center gap-1">
                   <div
                     className="w-1.5 h-1.5 rounded-full"
-                    style={{ background: r.status === 'verified' ? '#00C896' : '#EAB308' }}
+                    style={{ background: r.status === 'released' ? '#00C896' : '#EAB308' }}
                   />
                   <span
                     className="text-[9px]"
-                    style={{ color: r.status === 'verified' ? '#00C896' : '#EAB308' }}
+                    style={{ color: r.status === 'released' ? '#00C896' : '#EAB308' }}
                   >
                     {r.status}
                   </span>
@@ -323,33 +326,38 @@ export default function HomePage() {
               </div>
 
               <h1 className="text-[2.75rem] sm:text-5xl lg:text-[3.5rem] font-bold leading-[1.08] tracking-[-0.02em] text-text-1 mb-5">
-                Healing, traded
+                Healthcare, commerce & opportunity
                 <br />
-                <span style={{ color: '#00C896' }}>with trust.</span>
+                <span style={{ color: '#00C896' }}>all in one place.</span>
               </h1>
 
               <p className="text-base sm:text-lg text-text-2 leading-relaxed mb-8 max-w-lg">
-                Buy or rent medical equipment, order verified orthodox and native drugs, and hire
-                licensed medical personnel. Every payment is held in Stellar escrow until delivery.
+                Discover trusted healthcare products, connect with verified professionals, learn
+                valuable healthcare skills, and transact securely with Iwosan.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 mb-10">
                 <Link href="/marketplace" className="btn-primary rounded-[10px] px-6 py-3 text-sm">
-                  Browse Marketplace
+                  Explore Marketplace
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/#how-it-works"
+                  href="/login"
                   className="btn-ghost rounded-[10px] px-6 py-3 text-sm border"
                   style={{ borderColor: 'rgba(255,255,255,0.08)' }}
                 >
-                  See How It Works
+                  Join Iwosan
                 </Link>
               </div>
 
               {/* Trust badges */}
               <div className="flex flex-wrap gap-5">
-                {['Verified Sellers', 'Escrow Payments', 'Native & Orthodox', 'Open Source'].map((badge) => (
+                {[
+                  'Verified providers',
+                  'Escrow payments',
+                  'Drug authenticity checks',
+                  'Pay in ₦, USDC or XLM',
+                ].map((badge) => (
                   <div key={badge} className="flex items-center gap-1.5 text-sm text-text-2">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: '#00C896' }} />
                     {badge}
@@ -381,8 +389,8 @@ export default function HomePage() {
                       <ShieldCheck className="w-3.5 h-3.5" style={{ color: '#00C896' }} />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-text-1">Verified On-Chain</p>
-                      <p className="text-2xs text-text-3">Block #9,482,113</p>
+                      <p className="text-xs font-semibold text-text-1">Held in escrow</p>
+                      <p className="text-2xs text-text-3">Released on delivery</p>
                     </div>
                   </div>
                 </div>
@@ -402,8 +410,8 @@ export default function HomePage() {
                       <Zap className="w-3.5 h-3.5" style={{ color: '#00C896' }} />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-text-1">3s Settlement</p>
-                      <p className="text-2xs text-text-3">Zero downtime</p>
+                      <p className="text-xs font-semibold text-text-1">3s settlement</p>
+                      <p className="text-2xs text-text-3">Naira, USDC or XLM</p>
                     </div>
                   </div>
                 </div>
@@ -453,13 +461,13 @@ export default function HomePage() {
       <section id="features" className="py-24 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-2xl mb-16">
-            <p className="eyebrow mb-3">Platform</p>
+            <p className="eyebrow mb-3">Marketplace</p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-1 mb-4">
-              Built for modern healthcare infrastructure
+              Explore the Iwosan Marketplace
             </h2>
             <p className="text-text-2 text-base leading-relaxed">
-              Every feature is designed around patient sovereignty and clinical efficiency, backed
-              by the security guarantees of the Stellar blockchain.
+              Healthcare products, professionals, training and community finance, with secure
+              payments on the Stellar network.
             </p>
           </div>
 
@@ -504,10 +512,10 @@ export default function HomePage() {
           <div className="text-center max-w-xl mx-auto mb-16">
             <p className="eyebrow mb-3">Get Started</p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-1 mb-4">
-              Up and running in under two minutes
+              How Iwosan works
             </h2>
             <p className="text-text-2 text-base">
-              No signup forms. No passwords. Your wallet is your identity on the Stellar network.
+              From discovery to delivery in four simple steps.
             </p>
           </div>
 
@@ -554,13 +562,13 @@ export default function HomePage() {
       <section className="py-24 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-16">
-            <p className="eyebrow mb-3">Access Levels</p>
+            <p className="eyebrow mb-3">Who It&apos;s For</p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-1 mb-4">
-              Designed for every stakeholder
+              Built for everyone in healthcare
             </h2>
             <p className="text-text-2 text-base">
-              Whether you are a patient, clinician, or institution, Iwosan has role-specific
-              tools built for your workflow.
+              Patients, sellers, pharmacies, healthcare professionals and learners all meet on one
+              trusted marketplace.
             </p>
           </div>
 
@@ -594,7 +602,7 @@ export default function HomePage() {
                   href={role.href}
                   className="btn-secondary justify-center rounded-[10px] text-sm py-2.5"
                 >
-                  Get started as {role.title}
+                  {role.cta}
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -621,27 +629,27 @@ export default function HomePage() {
               }}
             />
             <div className="relative">
-              <p className="eyebrow mb-4">Join the Network</p>
+              <p className="eyebrow mb-4">Join Iwosan</p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-1 mb-4">
-                Take control of your health data today
+                A healthier community. A smarter marketplace.
               </h2>
               <p className="text-text-2 text-base leading-relaxed mb-8 max-w-md mx-auto">
-                Connect your Stellar wallet and experience decentralized healthcare — no accounts,
-                no passwords, no middlemen.
+                More opportunities for everyone: buy, sell, hire, learn and save, with every payment
+                protected by Stellar escrow.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/login"
                   className="btn-primary rounded-[10px] px-7 py-3 text-sm w-full sm:w-auto"
                 >
-                  Launch App <ArrowRight className="w-4 h-4" />
+                  Get Started <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/docs"
+                  href="/marketplace"
                   className="btn-ghost rounded-[10px] px-7 py-3 text-sm border w-full sm:w-auto"
                   style={{ borderColor: 'rgba(255,255,255,0.08)' }}
                 >
-                  Read the Docs
+                  Explore Marketplace
                 </Link>
               </div>
             </div>
