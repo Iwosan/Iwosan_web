@@ -9,7 +9,6 @@ import {
   Stethoscope,
   User,
   ChevronRight,
-  Server,
   Package,
   Pill,
   GraduationCap,
@@ -132,213 +131,36 @@ const roles = [
   },
 ];
 
-// Photos from Unsplash (free to use under the Unsplash License).
 const categories = [
   {
     title: 'Medical Equipment',
-    body: 'Wheelchairs, oxygen concentrators and hospital beds to buy or rent.',
+    body: 'Ultrasound machines, oxygen concentrators, wheelchairs and hospital beds to buy or rent.',
     image: '/images/home/equipment.jpg',
-    alt: 'A woman helping an elderly man walk with a wheelchair',
+    alt: 'A medical equipment specialist demonstrating an ultrasound machine to a doctor',
     href: '/marketplace',
   },
   {
     title: 'Medicines',
     body: 'Orthodox and native medicines with batch authenticity checks.',
     image: '/images/home/medicines.jpg',
-    alt: 'Blister packs of tablets and capsules',
+    alt: 'A pharmacist handing a prescription to a customer at a pharmacy counter',
     href: '/marketplace',
   },
   {
     title: 'Healthcare Professionals',
     body: 'Hire licence-verified nurses, doctors and caregivers.',
     image: '/images/home/professionals.jpg',
-    alt: 'A healthcare worker in blue scrubs with a stethoscope',
+    alt: 'A clinician in green scrubs talking with an older patient',
     href: '/marketplace',
   },
   {
     title: 'Training & First Aid',
     body: 'Learn first aid and safe selling, and earn a certificate.',
     image: '/images/home/training.jpg',
-    alt: 'A trainee practising CPR chest compressions on a manikin',
+    alt: 'An instructor guiding trainees through CPR on a manikin',
     href: '/training',
   },
 ];
-
-/* ─── Hero mock dashboard (pure JSX) ──────────────────────────────── */
-function MockDashboard() {
-  return (
-    <div
-      className="w-full rounded-xl overflow-hidden text-left shadow-card-lg"
-      aria-hidden="true"
-      style={{ background: 'var(--bg-card)', border: '1px solid rgba(255,255,255,0.08)' }}
-    >
-      {/* Top bar */}
-      <div
-        className="flex items-center justify-between px-4 py-3"
-        style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
-      >
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full" style={{ background: '#FF5F57' }} />
-          <div className="w-2 h-2 rounded-full" style={{ background: '#FFBD2E' }} />
-          <div className="w-2 h-2 rounded-full" style={{ background: '#28C840' }} />
-        </div>
-        <div
-          className="flex items-center gap-1.5 text-xs font-mono"
-          style={{ color: 'var(--text-3)' }}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse-dot" />
-          Stellar Testnet
-        </div>
-        <div className="flex gap-1">
-          {[...Array(3)].map((_, i) => (
-            <div
-              key={i}
-              className="w-5 h-1.5 rounded-full"
-              style={{ background: 'var(--bg-inset)' }}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div className="flex">
-        {/* Sidebar */}
-        <div
-          className="w-32 shrink-0 py-3 px-2.5 space-y-0.5"
-          style={{
-            background: 'var(--bg-raised)',
-            borderRight: '1px solid rgba(255,255,255,0.05)',
-          }}
-        >
-          <div
-            className="flex items-center gap-1.5 px-2 py-1.5 rounded-md mb-2"
-            style={{ background: 'rgba(0,200,150,0.1)', borderLeft: '2px solid #00C896' }}
-          >
-            <div className="w-2.5 h-2.5 rounded-sm" style={{ background: '#00C896' }} />
-            <span className="text-[10px] font-semibold" style={{ color: '#00C896' }}>
-              Overview
-            </span>
-          </div>
-          {['Marketplace', 'Orders', 'Wallet', 'Training'].map((item) => (
-            <div key={item} className="flex items-center gap-1.5 px-2 py-1.5 rounded-md">
-              <div className="w-2.5 h-2.5 rounded-sm" style={{ background: 'var(--bg-inset)' }} />
-              <span className="text-[10px]" style={{ color: 'var(--text-3)' }}>
-                {item}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Content */}
-        <div className="flex-1 p-3">
-          {/* Stat cards */}
-          <div className="grid grid-cols-3 gap-2 mb-3">
-            {[
-              { label: 'Orders', val: '12', up: true },
-              { label: 'In escrow', val: '₦480k', up: null },
-              { label: 'Courses', val: '3', up: true },
-            ].map((s) => (
-              <div
-                key={s.label}
-                className="rounded-lg p-2"
-                style={{
-                  background: 'var(--bg-raised)',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                }}
-              >
-                <p className="text-[11px] font-bold text-white">{s.val}</p>
-                <p className="text-[9px]" style={{ color: 'var(--text-3)' }}>
-                  {s.label}
-                </p>
-                <div className="mt-1 flex gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <div
-                      key={i}
-                      className="rounded-sm flex-1"
-                      style={{
-                        height: `${4 + Math.sin(i * 1.3 + (s.val === '12' ? 0 : 1)) * 3}px`,
-                        background:
-                          s.up === true
-                            ? 'rgba(0,200,150,0.5)'
-                            : s.up === false
-                              ? 'rgba(239,68,68,0.4)'
-                              : 'rgba(255,255,255,0.1)',
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Orders list */}
-          <div
-            className="rounded-lg overflow-hidden"
-            style={{ border: '1px solid rgba(255,255,255,0.06)' }}
-          >
-            <div
-              className="px-3 py-2 flex items-center justify-between"
-              style={{
-                background: 'var(--bg-raised)',
-                borderBottom: '1px solid rgba(255,255,255,0.06)',
-              }}
-            >
-              <span className="text-[10px] font-semibold text-white">Recent Orders</span>
-              <div className="badge-green text-[9px] px-1.5 py-0.5">Escrow protected</div>
-            </div>
-            {[
-              { type: 'Oxygen concentrator', doc: 'Lagos · ₦350,000', status: 'released' },
-              { type: 'Amoxicillin 500mg', doc: 'Abuja · ₦4,500', status: 'released' },
-              { type: 'Nurse, night shift', doc: 'Kano · ₦25,000', status: 'in escrow' },
-            ].map((r, i) => (
-              <div
-                key={i}
-                className="px-3 py-2 flex items-center justify-between"
-                style={{
-                  background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)',
-                  borderBottom: i < 2 ? '1px solid rgba(255,255,255,0.04)' : 'none',
-                }}
-              >
-                <div>
-                  <p className="text-[10px] font-medium text-white">{r.type}</p>
-                  <p className="text-[9px]" style={{ color: 'var(--text-3)' }}>
-                    {r.doc}
-                  </p>
-                </div>
-                <div className="flex items-center gap-1">
-                  <div
-                    className="w-1.5 h-1.5 rounded-full"
-                    style={{ background: r.status === 'released' ? '#00C896' : '#EAB308' }}
-                  />
-                  <span
-                    className="text-[9px]"
-                    style={{ color: r.status === 'released' ? '#00C896' : '#EAB308' }}
-                  >
-                    {r.status}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Status bar */}
-      <div
-        className="px-4 py-2 flex items-center gap-3"
-        style={{ background: 'var(--bg-raised)', borderTop: '1px solid rgba(255,255,255,0.05)' }}
-      >
-        <div className="flex items-center gap-1.5 text-[10px]" style={{ color: 'var(--text-3)' }}>
-          <Server className="w-2.5 h-2.5" />
-          Block #9,482,113
-        </div>
-        <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.05)' }} />
-        <span className="text-[10px] font-mono" style={{ color: 'var(--text-3)' }}>
-          GAKP...X7QM
-        </span>
-      </div>
-    </div>
-  );
-}
 
 /* ─── Page ─────────────────────────────────────────────────────────── */
 export default function HomePage() {
@@ -399,7 +221,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right: mock dashboard */}
+            {/* Right: hero photo */}
             <div className="relative">
               <div
                 className="absolute -inset-8 rounded-full blur-3xl pointer-events-none"
@@ -407,28 +229,20 @@ export default function HomePage() {
                   background: 'radial-gradient(ellipse, rgba(0,200,150,0.08) 0%, transparent 70%)',
                 }}
               />
-              <div
-                className="hidden lg:block absolute -top-10 -right-10 w-[62%] h-[78%] rounded-2xl overflow-hidden shadow-card-lg"
-                style={{ border: '1px solid rgba(255,255,255,0.08)' }}
-              >
-                <Image
-                  src="/images/home/hero-doctor.jpg"
-                  alt="A doctor with a stethoscope using a smartphone"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 30vw, 0px"
-                  className="object-cover"
-                />
+              <div className="relative max-w-md mx-auto lg:mr-0">
                 <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(to bottom left, transparent 40%, var(--bg-base) 100%)',
-                  }}
-                />
-              </div>
-              <div className="relative lg:mt-24 lg:mr-16">
-                <MockDashboard />
+                  className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-card-lg"
+                  style={{ border: '1px solid rgba(255,255,255,0.08)' }}
+                >
+                  <Image
+                    src="/images/home/hero.jpg"
+                    alt="A smiling pharmacist holding a tablet in a pharmacy"
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 448px, (min-width: 640px) 448px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
                 {/* Floating badge */}
                 <div
                   className="absolute -left-4 bottom-12 rounded-xl px-3 py-2.5 shadow-card-lg hidden sm:block"
@@ -723,9 +537,9 @@ export default function HomePage() {
         className="py-20 px-5 sm:px-8"
         style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
       >
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-3xl mx-auto text-center">
           <div
-            className="relative grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden"
+            className="relative rounded-2xl p-12 overflow-hidden"
             style={{ background: 'var(--bg-card)', border: '1px solid rgba(0,200,150,0.15)' }}
           >
             <div
@@ -735,16 +549,16 @@ export default function HomePage() {
                   'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,200,150,0.07) 0%, transparent 60%)',
               }}
             />
-            <div className="relative p-10 sm:p-12 text-center lg:text-left flex flex-col justify-center">
+            <div className="relative">
               <p className="eyebrow mb-4">Join Iwosan</p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-text-1 mb-4">
                 A healthier community. A smarter marketplace.
               </h2>
-              <p className="text-text-2 text-base leading-relaxed mb-8 max-w-md mx-auto lg:mx-0">
+              <p className="text-text-2 text-base leading-relaxed mb-8 max-w-md mx-auto">
                 More opportunities for everyone: buy, sell, hire, learn and save, with every payment
                 protected by Stellar escrow.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/login"
                   className="btn-primary rounded-[10px] px-7 py-3 text-sm w-full sm:w-auto"
@@ -759,15 +573,6 @@ export default function HomePage() {
                   Explore Marketplace
                 </Link>
               </div>
-            </div>
-            <div className="relative h-64 lg:h-auto min-h-[320px]">
-              <Image
-                src="/images/home/pharmacy.jpg"
-                alt="A pharmacist explaining a prescription to a customer"
-                fill
-                sizes="(min-width: 1024px) 576px, 100vw"
-                className="object-cover"
-              />
             </div>
           </div>
         </div>
