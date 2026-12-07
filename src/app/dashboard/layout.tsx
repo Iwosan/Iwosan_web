@@ -19,6 +19,7 @@ import {
   Hospital,
   ClipboardList,
   ShieldCheck,
+  Store,
   Menu,
   X,
 } from 'lucide-react';
@@ -42,6 +43,10 @@ const doctorNav = [
   { href: '/dashboard/doctor/activity', icon: Clock, label: 'Activity' },
 ];
 
+const sellerNav = [
+  { href: '/dashboard/seller', icon: Store, label: 'My Listings' },
+];
+
 const hospitalNav = [
   { href: '/dashboard/hospital', icon: LayoutDashboard, label: 'Overview' },
   { href: '/dashboard/hospital/staff', icon: Users, label: 'Staff Management' },
@@ -53,6 +58,7 @@ const hospitalNav = [
 function portalLabel(path: string) {
   if (path.startsWith('/dashboard/doctor')) return 'Doctor Portal';
   if (path.startsWith('/dashboard/hospital')) return 'Hospital Portal';
+  if (path.startsWith('/dashboard/seller')) return 'Seller Portal';
   return 'Patient Portal';
 }
 
@@ -61,6 +67,8 @@ function portalIcon(path: string) {
     return <Stethoscope className="w-3.5 h-3.5 shrink-0" style={{ color: '#00C896' }} />;
   if (path.startsWith('/dashboard/hospital'))
     return <Hospital className="w-3.5 h-3.5 shrink-0" style={{ color: '#00C896' }} />;
+  if (path.startsWith('/dashboard/seller'))
+    return <Store className="w-3.5 h-3.5 shrink-0" style={{ color: '#00C896' }} />;
   return <Activity className="w-3.5 h-3.5 shrink-0" style={{ color: '#00C896' }} />;
 }
 
@@ -102,8 +110,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   const isDoctor = pathname.startsWith('/dashboard/doctor');
   const isHospital = pathname.startsWith('/dashboard/hospital');
+  const isSeller = pathname.startsWith('/dashboard/seller');
 
-  const navItems = isDoctor ? doctorNav : isHospital ? hospitalNav : patientNav;
+  const navItems = isDoctor
+    ? doctorNav
+    : isHospital
+      ? hospitalNav
+      : isSeller
+        ? sellerNav
+        : patientNav;
 
   const initials = publicKey ? publicKey.slice(0, 2).toUpperCase() : '??';
 
@@ -181,6 +196,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             >
               System
             </p>
+            {!isSeller && (
+              <NavItem
+                href="/dashboard/seller"
+                icon={Store}
+                label="Seller dashboard"
+                active={false}
+              />
+            )}
             <NavItem
               href="/dashboard/settings"
               icon={Settings}

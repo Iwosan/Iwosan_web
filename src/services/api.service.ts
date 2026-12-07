@@ -347,6 +347,53 @@ export const fetchMarketplaceListings = (
 export const fetchMarketplaceListing = (id: string) =>
   api.get<MarketplaceListing>(`/marketplace/listings/${id}`).then((r) => r.data);
 
+/** Body for `POST /marketplace/listings`; mirrors the API's `CreateListingDto`. */
+export interface CreateMarketplaceListingPayload {
+  kind: ListingKind;
+  mode: TradeMode;
+  title: string;
+  description?: string;
+  /** Decimal amount as a string, e.g. `"12.5"`. */
+  unitPrice: string;
+  currency?: string;
+  stock?: number;
+  location?: string;
+  regulatoryNumber?: string;
+  /** Seller's Stellar public key (`G...`, 56 characters). */
+  sellerStellarAddress: string;
+}
+
+/**
+ * Create a marketplace listing for the authenticated seller. Drugs and
+ * personnel are returned as pending until an admin verifies them.
+ * @param payload - Listing details; see {@link CreateMarketplaceListingPayload}.
+ * @returns The created {@link MarketplaceListing}.
+ * @throws {ApiError} 400 for invalid details, 401 without a wallet login.
+ */
+export const createMarketplaceListing = (payload: CreateMarketplaceListingPayload) =>
+  api.post<MarketplaceListing>('/marketplace/listings', payload).then((r) => r.data);
+
+/**
+ * Take one of the seller's listings off the marketplace.
+ * @param id - Listing id (UUID).
+ * @throws {ApiError} 401 without a wallet login, 403 when not the owner.
+ */
+export const deactivateMarketplaceListing = (id: string) =>
+  api.delete<void>(`/marketplace/listings/${id}`).then(() => undefined);
+
+/**
+ * The seller's own listings, newest first. The public catalogue only exposes
+ * verified, active listings, so pending entries are merged in by the dashboard
+ * as they are created.
+ * @param sellerAddress - Seller's Stellar public key.
+ * @returns Array of {@link MarketplaceListing} owned by that address.
+ * @throws {ApiError} On network failure or non-2xx response.
+ */
+export const fetchSellerListings = async (sellerAddress: string) => {
+  const listings = await fetchMarketplaceListings();
+  return listings.filter((listing) => listing.sellerStellarAddress === sellerAddress);
+};
+
 /**
  * Fetch the escrowed orders where the connected user is the buyer or seller.
  * @param role - Which side of the orders to return.
