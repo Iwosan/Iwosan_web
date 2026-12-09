@@ -304,6 +304,10 @@ export interface MarketplaceListing {
   /** Set when `currency` was requested: the price converted by the API. */
   displayPrice?: string;
   displayCurrency?: string;
+  /** IPFS CIDs of the seller's photos. */
+  images?: string[];
+  /** Gateway URLs for {@link images}, added by the API. */
+  imageUrls?: string[];
   /** Listing id returned by `create_listing`; required to place an order. */
   onChainListingId?: string | null;
   sellerStellarAddress?: string;
@@ -381,6 +385,25 @@ export interface CreateMarketplaceListingPayload {
  */
 export const createMarketplaceListing = (payload: CreateMarketplaceListingPayload) =>
   api.post<MarketplaceListing>('/marketplace/listings', payload).then((r) => r.data);
+
+/**
+ * Upload the seller's photos for a listing (max 5). The API strips EXIF data
+ * and returns the stored CIDs with their gateway URLs.
+ * @param id - Listing id (UUID).
+ * @param files - JPEG, PNG or WebP photos; the API rejects anything else.
+ * @throws {ApiError} 401 without a wallet login, 403 when not the owner.
+ */
+export const uploadMarketplaceListingImages = (id: string, files: File[]) => {
+  const formData = new FormData();
+  for (const file of files) {
+    formData.append('images', file);
+  }
+  return api
+    .post<{ images: string[]; imageUrls: string[] }>(`/marketplace/listings/${id}/images`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+    .then((r) => r.data);
+};
 
 /**
  * Take one of the seller's listings off the marketplace.

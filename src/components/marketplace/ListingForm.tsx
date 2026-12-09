@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import ImageUploader from './ImageUploader';
+import type { ListingImageDraft } from '@/lib/listingImages';
 import {
   KIND_LABELS,
   LISTING_MODES,
@@ -21,11 +23,16 @@ import type {
 
 interface ListingFormProps {
   sellerAddress: string;
-  onSubmit: (payload: CreateMarketplaceListingPayload) => Promise<void>;
+  /** Create the listing, then upload the photos once it has an id. */
+  onSubmit: (
+    payload: CreateMarketplaceListingPayload,
+    images: ListingImageDraft[],
+  ) => Promise<void>;
 }
 
 export default function ListingForm({ sellerAddress, onSubmit }: ListingFormProps) {
   const [draft, setDraft] = useState<ListingDraft>(emptyListingDraft);
+  const [images, setImages] = useState<ListingImageDraft[]>([]);
   const [errors, setErrors] = useState<ListingDraftErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -56,8 +63,12 @@ export default function ListingForm({ sellerAddress, onSubmit }: ListingFormProp
     setFormError(null);
     setSubmitting(true);
     try {
-      await onSubmit(buildListingPayload(draft, sellerAddress));
+      await onSubmit(buildListingPayload(draft, sellerAddress), images);
       setDraft(emptyListingDraft());
+      for (const image of images) {
+        URL.revokeObjectURL(image.previewUrl);
+      }
+      setImages([]);
     } catch (error) {
       setFormError(
         error instanceof Error ? error.message : 'Could not create the listing. Try again.',
@@ -206,6 +217,8 @@ export default function ListingForm({ sellerAddress, onSubmit }: ListingFormProp
           />
         </label>
       </div>
+
+      <ImageUploader images={images} onChange={setImages} disabled={submitting} />
 
       {formError && (
         <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
