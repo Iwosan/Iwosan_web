@@ -7,6 +7,7 @@ import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, BadgeCheck, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
+import ListingGallery from '@/components/marketplace/ListingGallery';
 import PaymentAssetPicker from '@/components/marketplace/PaymentAssetPicker';
 import { useMarketplacePreferences } from '@/context/MarketplacePreferences';
 import { useToast } from '@/hooks/useToast';
@@ -139,6 +140,16 @@ export default function ListingDetailPage() {
 
           {listing.description && (
             <p className="mt-4 text-sm text-text-2 leading-relaxed">{listing.description}</p>
+          )}
+
+          {listing.imageUrls && listing.imageUrls.length > 0 && (
+            <ListingGallery
+              title={listing.title}
+              images={listing.imageUrls.map((url, index) => ({
+                url,
+                alt: `${listing.title} — photo ${index + 1}`,
+              }))}
+            />
           )}
 
           <dl className="mt-6 grid gap-3 sm:grid-cols-3">

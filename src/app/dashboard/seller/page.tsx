@@ -9,11 +9,13 @@ import { BadgeCheck, Clock3, Loader2, Power, Store } from 'lucide-react';
 import ListingForm from '@/components/marketplace/ListingForm';
 import { useToast } from '@/hooks/useToast';
 import { ensureApiSession } from '@/lib/anchor';
+import type { ListingImageDraft } from '@/lib/listingImages';
 import { KIND_LABELS, MODE_LABELS } from '@/lib/listingValidation';
 import {
   createMarketplaceListing,
   deactivateMarketplaceListing,
   fetchSellerListings,
+  uploadMarketplaceListingImages,
   type ApiError,
   type CreateMarketplaceListingPayload,
   type MarketplaceListing,
@@ -41,11 +43,22 @@ export default function SellerDashboardPage() {
   }
   const listings = [...byId.values()];
 
-  async function handleCreate(payload: CreateMarketplaceListingPayload) {
+  async function handleCreate(
+    payload: CreateMarketplaceListingPayload,
+    images: ListingImageDraft[] = [],
+  ) {
     if (!publicKey) return;
     try {
       await ensureApiSession(publicKey);
-      const listing = await createMarketplaceListing(payload);
+      let listing = await createMarketplaceListing(payload);
+      if (images.length > 0) {
+        // Photos need the listing id, so they are uploaded right after creation.
+        const uploaded = await uploadMarketplaceListingImages(
+          listing.id,
+          images.map((image) => image.file),
+        );
+        listing = { ...listing, images: uploaded.images, imageUrls: uploaded.imageUrls };
+      }
       setCreated((current) => [listing, ...current]);
       toast(
         listing.verified
