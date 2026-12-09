@@ -8,7 +8,9 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, BadgeCheck, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import PaymentAssetPicker from '@/components/marketplace/PaymentAssetPicker';
+import { useMarketplacePreferences } from '@/context/MarketplacePreferences';
 import { useToast } from '@/hooks/useToast';
+import type { MarketplaceTranslationKey } from '@/lib/i18n';
 import { placeOrder, type SubmitOrderResult } from '@/lib/marketplace';
 import { QUOTE_REFRESH_MS, convertForCheckout, isQuoteExpired } from '@/lib/pathPayment';
 import {
@@ -18,27 +20,28 @@ import {
 } from '@/services/api.service';
 import { useWalletStore } from '@/store/useWalletStore';
 
-const modeLabel = {
-  sale: 'For sale',
-  rental: 'For rent / day',
-  hire: 'For hire / shift',
-} as const;
+const modeLabelKey: Record<'sale' | 'rental' | 'hire', MarketplaceTranslationKey> = {
+  sale: 'marketplace.mode.sale',
+  rental: 'marketplace.mode.rental',
+  hire: 'marketplace.mode.hire',
+};
 
-const actionLabel = {
-  sale: 'Buy now',
-  rental: 'Rent now',
-  hire: 'Hire now',
-} as const;
+const actionLabelKey: Record<'sale' | 'rental' | 'hire', MarketplaceTranslationKey> = {
+  sale: 'marketplace.buyNow',
+  rental: 'marketplace.rentNow',
+  hire: 'marketplace.hireNow',
+};
 
-const unitLabel = {
-  sale: 'Quantity',
-  rental: 'Days',
-  hire: 'Days / shifts',
-} as const;
+const unitLabelKey: Record<'sale' | 'rental' | 'hire', MarketplaceTranslationKey> = {
+  sale: 'marketplace.quantity',
+  rental: 'marketplace.days',
+  hire: 'marketplace.daysShifts',
+};
 
 export default function ListingDetailPage() {
   const params = useParams<{ id: string }>();
   const id = params?.id;
+  const { t } = useMarketplacePreferences();
   const { toast } = useToast();
   const { publicKey } = useWalletStore();
   const [units, setUnits] = useState(1);
@@ -70,8 +73,8 @@ export default function ListingDetailPage() {
   });
   const quoteError = quoteQuery.isError
     ? (quoteQuery.error as unknown as ApiError).status === 404
-      ? `No ${paymentAsset} payment route is available for this listing right now.`
-      : 'Could not get a conversion rate. Try again shortly.'
+      ? t('marketplace.noRoute', { asset: paymentAsset })
+      : t('marketplace.noQuote')
     : null;
 
   const maxUnits = listing?.mode === 'sale' ? Math.max(listing.stock, 0) : 99;
@@ -89,16 +92,16 @@ export default function ListingDetailPage() {
           quote = (await quoteQuery.refetch({ throwOnError: true })).data;
         }
         if (!quote) {
-          throw new Error('Could not get a conversion rate. Try again shortly.');
+          throw new Error(t('marketplace.noQuote'));
         }
         await convertForCheckout(quote);
-        toast(`Converted ${paymentAsset} to ${listing.currency}.`, 'success');
+        toast(t('marketplace.converted', { asset: paymentAsset, currency: listing.currency }), 'success');
       }
       const submitted = await placeOrder(listing, units);
       setResult(submitted);
-      toast('Order placed — your payment is held in escrow.', 'success');
+      toast(t('marketplace.orderPlaced'), 'success');
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Could not place the order.';
+      const message = err instanceof Error ? err.message : t('marketplace.orderFailed');
       setError(message);
       toast(message, 'error');
     } finally {
@@ -112,27 +115,25 @@ export default function ListingDetailPage() {
         href="/marketplace"
         className="inline-flex items-center gap-1.5 text-sm text-text-2 hover:text-text-1"
       >
-        <ArrowLeft className="w-4 h-4" aria-hidden /> Back to marketplace
+        <ArrowLeft className="w-4 h-4" aria-hidden /> {t('marketplace.back')}
       </Link>
 
-      {isLoading && <p className="mt-8 text-text-2">Loading listing…</p>}
-      {isError && (
-        <p className="mt-8 text-red-400">Could not load this listing. It may have been removed.</p>
-      )}
+      {isLoading && <p className="mt-8 text-text-2">{t('marketplace.loadingListing')}</p>}
+      {isError && <p className="mt-8 text-red-400">{t('marketplace.listingError')}</p>}
 
       {listing && (
         <article className="mt-6 card p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h1 className="text-2xl font-bold text-text-1">{listing.title}</h1>
-              <p className="mt-1 text-xs text-text-2">{modeLabel[listing.mode]}</p>
+              <p className="mt-1 text-xs text-text-2">{t(modeLabelKey[listing.mode])}</p>
             </div>
             {listing.verified ? (
               <span className="inline-flex items-center gap-1.5 text-sm text-green-500">
-                <BadgeCheck className="w-5 h-5" aria-hidden /> Verified seller
+                <BadgeCheck className="w-5 h-5" aria-hidden /> {t('marketplace.verifiedSeller')}
               </span>
             ) : (
-              <span className="badge-muted">Awaiting verification</span>
+              <span className="badge-muted">{t('marketplace.awaitingVerification')}</span>
             )}
           </div>
 
@@ -142,26 +143,26 @@ export default function ListingDetailPage() {
 
           <dl className="mt-6 grid gap-3 sm:grid-cols-3">
             <div>
-              <dt className="text-xs text-text-3">Price per unit</dt>
+              <dt className="text-xs text-text-3">{t('marketplace.pricePerUnit')}</dt>
               <dd className="text-lg font-bold text-text-1">
                 {listing.unitPrice} {listing.currency}
               </dd>
             </div>
             {listing.mode === 'sale' && (
               <div>
-                <dt className="text-xs text-text-3">In stock</dt>
+                <dt className="text-xs text-text-3">{t('marketplace.inStock')}</dt>
                 <dd className="text-sm text-text-1">{listing.stock}</dd>
               </div>
             )}
             {listing.location && (
               <div>
-                <dt className="text-xs text-text-3">Location</dt>
+                <dt className="text-xs text-text-3">{t('marketplace.location')}</dt>
                 <dd className="text-sm text-text-1">{listing.location}</dd>
               </div>
             )}
             {listing.regulatoryNumber && (
               <div>
-                <dt className="text-xs text-text-3">Regulatory number</dt>
+                <dt className="text-xs text-text-3">{t('marketplace.regulatoryNumber')}</dt>
                 <dd className="text-sm text-text-1">{listing.regulatoryNumber}</dd>
               </div>
             )}
@@ -171,29 +172,32 @@ export default function ListingDetailPage() {
 
           {!listing.verified && (
             <p className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-300">
-              This listing is still being verified. Drugs and personnel must be verified before they
-              can be ordered.
+              {t('marketplace.pendingNotice')}
             </p>
           )}
 
           {result ? (
             <div className="rounded-lg border border-green-500/30 bg-green-500/10 p-4">
               <p className="flex items-center gap-2 text-sm font-semibold text-green-400">
-                <CheckCircle2 className="w-4 h-4" aria-hidden /> Escrowed
+                <CheckCircle2 className="w-4 h-4" aria-hidden /> {t('marketplace.escrowed')}
               </p>
-              <p className="mt-2 text-sm text-text-2">
-                Your payment is held in Stellar escrow until you confirm delivery.
+              <p className="mt-2 text-sm text-text-2">{t('marketplace.escrowHeld')}</p>
+              <p className="mt-2 break-all text-xs text-text-3">
+                {t('marketplace.transaction', { hash: result.hash })}
               </p>
-              <p className="mt-2 break-all text-xs text-text-3">Transaction: {result.hash}</p>
-              {result.orderId && <p className="text-xs text-text-3">Order #{result.orderId}</p>}
+              {result.orderId && (
+                <p className="text-xs text-text-3">
+                  {t('marketplace.orderNumber', { id: result.orderId })}
+                </p>
+              )}
               <Link href="/orders" className="mt-3 inline-block text-sm text-green-400 underline">
-                View my orders
+                {t('marketplace.viewOrders')}
               </Link>
             </div>
           ) : (
             <div className="space-y-4">
               <label className="block">
-                <span className="text-xs text-text-3">{unitLabel[listing.mode]}</span>
+                <span className="text-xs text-text-3">{t(unitLabelKey[listing.mode])}</span>
                 <input
                   type="number"
                   min={1}
@@ -208,7 +212,7 @@ export default function ListingDetailPage() {
               </label>
 
               <p className="text-sm text-text-2">
-                Total:{' '}
+                {t('marketplace.total')}{' '}
                 <span className="font-semibold text-text-1">
                   {total.toFixed(7).replace(/\.?0+$/, '')} {listing.currency}
                 </span>
@@ -227,7 +231,7 @@ export default function ListingDetailPage() {
 
               {!publicKey ? (
                 <Link href="/login" className="btn-primary inline-flex">
-                  Connect a wallet to continue
+                  {t('marketplace.connectWallet')}
                 </Link>
               ) : (
                 <button
@@ -242,13 +246,13 @@ export default function ListingDetailPage() {
                   className="btn-primary inline-flex items-center gap-2 disabled:opacity-50"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden />}
-                  {submitting ? 'Placing order…' : actionLabel[listing.mode]}
+                  {submitting ? t('marketplace.placingOrder') : t(actionLabelKey[listing.mode])}
                 </button>
               )}
 
               <p className="flex items-center gap-2 text-xs text-text-3">
                 <ShieldCheck className="w-4 h-4" aria-hidden />
-                Funds are held in Stellar escrow and only released when you confirm delivery.
+                {t('marketplace.escrowNote')}
               </p>
             </div>
           )}

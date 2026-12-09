@@ -301,6 +301,9 @@ export interface MarketplaceListing {
   location?: string;
   regulatoryNumber?: string;
   verified: boolean;
+  /** Set when `currency` was requested: the price converted by the API. */
+  displayPrice?: string;
+  displayCurrency?: string;
   /** Listing id returned by `create_listing`; required to place an order. */
   onChainListingId?: string | null;
   sellerStellarAddress?: string;
@@ -334,7 +337,13 @@ export interface MarketplaceOrder {
  * @throws {ApiError} On network failure or non-2xx response.
  */
 export const fetchMarketplaceListings = (
-  filters: { kind?: ListingKind; mode?: TradeMode; search?: string } = {},
+  filters: {
+    kind?: ListingKind;
+    mode?: TradeMode;
+    search?: string;
+    /** Display prices in NGN, USDC or XLM. */
+    currency?: string;
+  } = {},
 ) =>
   api.get<MarketplaceListing[]>('/marketplace/listings', { params: filters }).then((r) => r.data);
 

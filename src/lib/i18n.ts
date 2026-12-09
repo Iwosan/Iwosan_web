@@ -1,0 +1,290 @@
+/**
+ * Marketplace translations. The marketplace is readable in English, Yoruba,
+ * Hausa and Igbo; keys are shared so every locale stays complete.
+ */
+
+export const LOCALES = ['en', 'yo', 'ha', 'ig'] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export const DEFAULT_LOCALE: Locale = 'en';
+
+export const LOCALE_LABELS: Record<Locale, string> = {
+  en: 'English',
+  yo: 'Yorùbá',
+  ha: 'Hausa',
+  ig: 'Igbo',
+};
+
+const en = {
+  'marketplace.title': 'Iwosan Marketplace',
+  'marketplace.intro':
+    'Buy or rent medical equipment, order verified orthodox and native drugs, and hire licensed medical personnel. Payments are held in Stellar escrow until you confirm delivery.',
+  'marketplace.category.all': 'All',
+  'marketplace.category.equipment': 'Medical equipment',
+  'marketplace.category.orthodoxDrug': 'Orthodox drugs',
+  'marketplace.category.nativeDrug': 'Native drugs',
+  'marketplace.category.personnel': 'Medical personnel',
+  'marketplace.mode.sale': 'For sale',
+  'marketplace.mode.rental': 'For rent / day',
+  'marketplace.mode.hire': 'For hire / shift',
+  'marketplace.searchLabel': 'Search listings',
+  'marketplace.searchPlaceholder': 'Search e.g. wheelchair, paracetamol, agbo, nurse',
+  'marketplace.loading': 'Loading listings…',
+  'marketplace.loadError': 'Could not load listings. Try again later.',
+  'marketplace.empty': 'No listings found.',
+  'marketplace.verified': 'Verified',
+  'marketplace.regNumber': 'Reg. no: {number}',
+  'marketplace.back': 'Back to marketplace',
+  'marketplace.loadingListing': 'Loading listing…',
+  'marketplace.listingError': 'Could not load this listing. It may have been removed.',
+  'marketplace.verifiedSeller': 'Verified seller',
+  'marketplace.awaitingVerification': 'Awaiting verification',
+  'marketplace.pricePerUnit': 'Price per unit',
+  'marketplace.inStock': 'In stock',
+  'marketplace.location': 'Location',
+  'marketplace.regulatoryNumber': 'Regulatory number',
+  'marketplace.pendingNotice':
+    'This listing is still being verified. Drugs and personnel must be verified before they can be ordered.',
+  'marketplace.escrowed': 'Escrowed',
+  'marketplace.escrowHeld': 'Your payment is held in Stellar escrow until you confirm delivery.',
+  'marketplace.transaction': 'Transaction: {hash}',
+  'marketplace.orderNumber': 'Order #{id}',
+  'marketplace.viewOrders': 'View my orders',
+  'marketplace.quantity': 'Quantity',
+  'marketplace.days': 'Days',
+  'marketplace.daysShifts': 'Days / shifts',
+  'marketplace.total': 'Total:',
+  'marketplace.buyNow': 'Buy now',
+  'marketplace.rentNow': 'Rent now',
+  'marketplace.hireNow': 'Hire now',
+  'marketplace.placingOrder': 'Placing order…',
+  'marketplace.connectWallet': 'Connect a wallet to continue',
+  'marketplace.escrowNote':
+    'Funds are held in Stellar escrow and only released when you confirm delivery.',
+  'marketplace.orderPlaced': 'Order placed — your payment is held in escrow.',
+  'marketplace.orderFailed': 'Could not place the order.',
+  'marketplace.noRoute': 'No {asset} payment route is available for this listing right now.',
+  'marketplace.noQuote': 'Could not get a conversion rate. Try again shortly.',
+  'marketplace.converted': 'Converted {asset} to {currency}.',
+  'marketplace.payWith': 'Pay with',
+  'marketplace.gettingRate': 'Getting the best rate…',
+  'marketplace.youPay': 'You pay about',
+  'marketplace.conversionNote':
+    'Converted to {amount} {asset} in your wallet first, then held in escrow.',
+  'marketplace.slippage':
+    'Rates move. You will pay at most {amount} {asset} ({slippage}% slippage protection).',
+  'marketplace.rateRefreshes': 'The rate refreshes every 30 seconds.',
+  'nav.currency': 'Currency',
+  'nav.language': 'Language',
+} as const;
+
+export type MarketplaceTranslationKey = keyof typeof en;
+
+const yo: Record<MarketplaceTranslationKey, string> = {
+  'marketplace.title': 'Ọjà Iwosan',
+  'marketplace.intro':
+    'Ra tabi yá ohun èlò ìlera, paṣẹ oògùn àyẹ́sẹ̀ àti ìbílẹ̀ tí a ti ṣàyẹ̀wò, kí o sì gba ènìyàn ìlera tí ó ní ìwé àṣẹ. A máa ń fi owó pamọ́ nínú Stellar escrow títí tí ìwọ yóò fi jẹ́rìí ìfikúni.',
+  'marketplace.category.all': 'Gbogbo',
+  'marketplace.category.equipment': 'Ohun èlò ìlera',
+  'marketplace.category.orthodoxDrug': 'Oògùn àyẹ́sẹ̀',
+  'marketplace.category.nativeDrug': 'Oògùn ìbílẹ̀',
+  'marketplace.category.personnel': 'Oṣiṣẹ́ ìlera',
+  'marketplace.mode.sale': 'Fún títà',
+  'marketplace.mode.rental': 'Fún ìyá / ọjọ́',
+  'marketplace.mode.hire': 'Fún iṣẹ́ / ṣífítì',
+  'marketplace.searchLabel': 'Wá àwọn ìpolówó',
+  'marketplace.searchPlaceholder': 'Wá bíi kẹ̀kẹ́ arinrin, paracetamol, agbo, nọ́ọ̀sì',
+  'marketplace.loading': 'Ń gbé àwọn ìpolówó wá…',
+  'marketplace.loadError': 'A kò lè gbé àwọn ìpolówó wá. Gbìyànjú lẹ́yìn na.',
+  'marketplace.empty': 'A kò rí ìpolówó kankan.',
+  'marketplace.verified': 'A ti ṣàyẹ̀wò',
+  'marketplace.regNumber': 'Nọ́mbà ìforúkọsílẹ̀: {number}',
+  'marketplace.back': 'Padà sí ọjà',
+  'marketplace.loadingListing': 'Ń gbé ìpolówó wá…',
+  'marketplace.listingError': 'A kò lè gbé ìpolówó yìí wá. Ó lè ti yọ kúrò.',
+  'marketplace.verifiedSeller': 'Olùtà tí a ti ṣàyẹ̀wò',
+  'marketplace.awaitingVerification': 'Ń dúró fún ìṣàyẹ̀wò',
+  'marketplace.pricePerUnit': 'Iye fún ẹ̀yà kan',
+  'marketplace.inStock': 'Ó wà ní ọ̀jà',
+  'marketplace.location': 'Ibi',
+  'marketplace.regulatoryNumber': 'Nọ́mbà ìlànà',
+  'marketplace.pendingNotice':
+    'A ṣì ń ṣàyẹ̀wò ìpolówó yìí. A gbọ́dọ̀ ṣàyẹ̀wò oògùn àti oṣiṣẹ́ ìlera kí a tó lè paṣẹ.',
+  'marketplace.escrowed': 'A ti fi pamọ́',
+  'marketplace.escrowHeld': 'A fi owó rẹ pamọ́ nínú Stellar escrow títí tí ìwọ yóò fi jẹ́rìí ìfikúni.',
+  'marketplace.transaction': 'Ìdúnàádúrà: {hash}',
+  'marketplace.orderNumber': 'Aṣẹ #{id}',
+  'marketplace.viewOrders': 'Wo àwọn aṣẹ mi',
+  'marketplace.quantity': 'Iye',
+  'marketplace.days': 'Ọjọ́',
+  'marketplace.daysShifts': 'Ọjọ́ / ṣífítì',
+  'marketplace.total': 'Àpapọ̀:',
+  'marketplace.buyNow': 'Ra báyìí',
+  'marketplace.rentNow': 'Yá báyìí',
+  'marketplace.hireNow': 'Gbà báyìí',
+  'marketplace.placingOrder': 'Ń fi aṣẹ ránṣẹ́…',
+  'marketplace.connectWallet': 'So àpò owó mọ́ láti tẹ̀síwájú',
+  'marketplace.escrowNote': 'A fi owó pamọ́ nínú Stellar escrow, a sì dá a sílẹ̀ nígbà tí o bá jẹ́rìí ìfikúni.',
+  'marketplace.orderPlaced': 'A ti fi aṣẹ ránṣẹ́ — a fi owó rẹ pamọ́ nínú escrow.',
+  'marketplace.orderFailed': 'A kò lè fi aṣẹ ránṣẹ́.',
+  'marketplace.noRoute': 'Kò sí ọ̀nà ìsanwó {asset} fún ìpolówó yìí báyìí.',
+  'marketplace.noQuote': 'A kò rí ìwọ̀n ìyípadà. Gbìyànjú lẹ́yìn na.',
+  'marketplace.converted': 'A yi {asset} padà sí {currency}.',
+  'marketplace.payWith': 'San pẹ̀lú',
+  'marketplace.gettingRate': 'Ń wá ìwọ̀n tí ó dára jù…',
+  'marketplace.youPay': 'Ìwọ yóò san nǹkan bí',
+  'marketplace.conversionNote':
+    'A máa yi padà sí {amount} {asset} nínú àpò rẹ kí á tó fi pamọ́ nínú escrow.',
+  'marketplace.slippage':
+    'Ìwọ̀n máa ń yí. Ìwọ yóò san jù {amount} {asset} ({slippage}% ààbò ìyípadà).',
+  'marketplace.rateRefreshes': 'Ìwọ̀n máa ń tuntun ní gbogbo ọjọ́ kejì ọgbọ̀n.',
+  'nav.currency': 'Owó',
+  'nav.language': 'Èdè',
+};
+
+const ha: Record<MarketplaceTranslationKey, string> = {
+  'marketplace.title': 'Kasuwar Iwosan',
+  'marketplace.intro':
+    'Sayi ko hayar kayan aikin lafiya, oda maganin gargajiya da na asali da aka tabbatar, sannan ka ɗauki ma’aikatan lafiya masu lasisi. Ana ajiye kuɗi a cikin Stellar escrow har sai ka tabbatar an kawo kaya.',
+  'marketplace.category.all': 'Duka',
+  'marketplace.category.equipment': 'Kayan aikin lafiya',
+  'marketplace.category.orthodoxDrug': 'Maganin asibiti',
+  'marketplace.category.nativeDrug': 'Maganin gargajiya',
+  'marketplace.category.personnel': 'Ma’aikatan lafiya',
+  'marketplace.mode.sale': 'Na sayarwa',
+  'marketplace.mode.rental': 'Na haya / rana',
+  'marketplace.mode.hire': 'Na ɗaukar aiki / shift',
+  'marketplace.searchLabel': 'Nemo tallace-tallace',
+  'marketplace.searchPlaceholder': 'Nemo misali keken guragu, paracetamol, agbo, ma’aikacin jinya',
+  'marketplace.loading': 'Ana ɗauko tallace-tallace…',
+  'marketplace.loadError': 'Ba a iya ɗauko tallace-tallace ba. Sake gwadawa daga baya.',
+  'marketplace.empty': 'Ba a sami tallace-tallace ba.',
+  'marketplace.verified': 'An tabbatar',
+  'marketplace.regNumber': 'Lambar rajista: {number}',
+  'marketplace.back': 'Koma zuwa kasuwa',
+  'marketplace.loadingListing': 'Ana ɗauko talla…',
+  'marketplace.listingError': 'Ba a iya ɗauko wannan talla ba. Wataƙila an cire ta.',
+  'marketplace.verifiedSeller': 'Mai sayarwa da aka tabbatar',
+  'marketplace.awaitingVerification': 'Ana jiran tabbaci',
+  'marketplace.pricePerUnit': 'Farashi kowace raka’a',
+  'marketplace.inStock': 'Akwai a hannu',
+  'marketplace.location': 'Wuri',
+  'marketplace.regulatoryNumber': 'Lambar ka’ida',
+  'marketplace.pendingNotice':
+    'Ana tabbatar da wannan talla. Dole a tabbatar da magunguna da ma’aikatan lafiya kafin a iya oda.',
+  'marketplace.escrowed': 'An ajiye a escrow',
+  'marketplace.escrowHeld': 'Ana ajiye kuɗinka a Stellar escrow har sai ka tabbatar an kawo kaya.',
+  'marketplace.transaction': 'Ma’amala: {hash}',
+  'marketplace.orderNumber': 'Oda #{id}',
+  'marketplace.viewOrders': 'Duba odana',
+  'marketplace.quantity': 'Yawa',
+  'marketplace.days': 'Kwanaki',
+  'marketplace.daysShifts': 'Kwanaki / shifts',
+  'marketplace.total': 'Jimillar:',
+  'marketplace.buyNow': 'Saya yanzu',
+  'marketplace.rentNow': 'Hayar yanzu',
+  'marketplace.hireNow': 'Ɗauka yanzu',
+  'marketplace.placingOrder': 'Ana aika oda…',
+  'marketplace.connectWallet': 'Haɗa walat don ci gaba',
+  'marketplace.escrowNote': 'Ana ajiye kuɗi a Stellar escrow kuma ana sakin su ne kawai idan ka tabbatar an kawo kaya.',
+  'marketplace.orderPlaced': 'An aika oda — ana ajiye kuɗinka a escrow.',
+  'marketplace.orderFailed': 'Ba a iya aika oda ba.',
+  'marketplace.noRoute': 'Babu hanyar biya ta {asset} don wannan talla a yanzu.',
+  'marketplace.noQuote': 'Ba a sami ƙimar musanya ba. Sake gwadawa nan ba da jimawa ba.',
+  'marketplace.converted': 'An musanya {asset} zuwa {currency}.',
+  'marketplace.payWith': 'Biya da',
+  'marketplace.gettingRate': 'Ana neman mafi kyawun ƙima…',
+  'marketplace.youPay': 'Za ka biya kusan',
+  'marketplace.conversionNote':
+    'Za a fara musanya zuwa {amount} {asset} a walat ɗinka, sannan a ajiye a escrow.',
+  'marketplace.slippage':
+    'Ƙima na canzawa. Ba za ka biya fiye da {amount} {asset} ba ({slippage}% kariya ta canji).',
+  'marketplace.rateRefreshes': 'Ana sabunta ƙimar kowane daƙiƙa 30.',
+  'nav.currency': 'Kuɗi',
+  'nav.language': 'Harshe',
+};
+
+const ig: Record<MarketplaceTranslationKey, string> = {
+  'marketplace.title': 'Ahịa Iwosan',
+  'marketplace.intro':
+    'Zụta ma ọ bụ gbazite ngwa ahụike, nye ọgwụ ọdịnala na nke oge a a nyochara, ma were ndị ọrụ ahụike nwere ikike. A na-edebe ego na Stellar escrow ruo mgbe ị kwadoro nnyefe.',
+  'marketplace.category.all': 'Nile',
+  'marketplace.category.equipment': 'Ngwa ahụike',
+  'marketplace.category.orthodoxDrug': 'Ọgwụ oge a',
+  'marketplace.category.nativeDrug': 'Ọgwụ ọdịnala',
+  'marketplace.category.personnel': 'Ndị ọrụ ahụike',
+  'marketplace.mode.sale': 'Maka ire',
+  'marketplace.mode.rental': 'Maka mgbazinye / ụbọchị',
+  'marketplace.mode.hire': 'Maka ọrụ / shift',
+  'marketplace.searchLabel': 'Chọọ ndepụta ahịa',
+  'marketplace.searchPlaceholder': 'Chọọ dịka oche nkwagharị, paracetamol, agbo, nọọsụ',
+  'marketplace.loading': 'Na-ebute ndepụta ahịa…',
+  'marketplace.loadError': 'Enweghị ike ibute ndepụta ahịa. Nwaa ọzọ ma emesịa.',
+  'marketplace.empty': 'Ọnweghị ndepụta ahịa ahụrụ.',
+  'marketplace.verified': 'Enyochara',
+  'marketplace.regNumber': 'Nọmba ndebanye aha: {number}',
+  'marketplace.back': 'Laghachi n’ahịa',
+  'marketplace.loadingListing': 'Na-ebute ndepụta…',
+  'marketplace.listingError': 'Enweghị ike ibute ndepụta a. O nwere ike iwepụ ya.',
+  'marketplace.verifiedSeller': 'Onye na-ere a nyochara',
+  'marketplace.awaitingVerification': 'Na-eche nyocha',
+  'marketplace.pricePerUnit': 'Ọnụ maka otu ihe',
+  'marketplace.inStock': 'Dị na ọba',
+  'marketplace.location': 'Ebe',
+  'marketplace.regulatoryNumber': 'Nọmba iwu',
+  'marketplace.pendingNotice':
+    'A ka na-enyocha ndepụta a. A ghaghị inyocha ọgwụ na ndị ọrụ ahụike tupu e nye iwu.',
+  'marketplace.escrowed': 'Edobere na escrow',
+  'marketplace.escrowHeld': 'A na-edebe ego gị na Stellar escrow ruo mgbe ị kwadoro nnyefe.',
+  'marketplace.transaction': 'Azụmahịa: {hash}',
+  'marketplace.orderNumber': 'Iwu #{id}',
+  'marketplace.viewOrders': 'Lee iwu m',
+  'marketplace.quantity': 'Ọnụọgụ',
+  'marketplace.days': 'Ụbọchị',
+  'marketplace.daysShifts': 'Ụbọchị / shifts',
+  'marketplace.total': 'Mkpokọta:',
+  'marketplace.buyNow': 'Zụta ugbu a',
+  'marketplace.rentNow': 'Gbazite ugbu a',
+  'marketplace.hireNow': 'Were ugbu a',
+  'marketplace.placingOrder': 'Na-eziga iwu…',
+  'marketplace.connectWallet': 'Jikọọ wallet iji gaa n’ihu',
+  'marketplace.escrowNote': 'A na-edebe ego na Stellar escrow, a na-ahapụ ya naanị mgbe ị kwadoro nnyefe.',
+  'marketplace.orderPlaced': 'Ezitere iwu — a na-edebe ego gị na escrow.',
+  'marketplace.orderFailed': 'Enweghị ike iziga iwu.',
+  'marketplace.noRoute': 'Enweghị ụzọ ịkwụ ụgwọ {asset} maka ndepụta a ugbu a.',
+  'marketplace.noQuote': 'Enweghị ike inweta ọnụ ahịa ngbanwe. Nwaa ọzọ n’oge na-adịghị anya.',
+  'marketplace.converted': 'Agbanwere {asset} gaa {currency}.',
+  'marketplace.payWith': 'Jiri kwụọ',
+  'marketplace.gettingRate': 'Na-achọ ọnụ ahịa kacha mma…',
+  'marketplace.youPay': 'Ị ga-akwụ ihe dịka',
+  'marketplace.conversionNote':
+    'A ga-ebu ụzọ gbanwee gaa {amount} {asset} na wallet gị, wee debe na escrow.',
+  'marketplace.slippage':
+    'Ọnụ ahịa na-agbanwe. Ị ga-akwụ karịa {amount} {asset} ({slippage}% nchebe ngbanwe).',
+  'marketplace.rateRefreshes': 'A na-emelite ọnụ ahịa kwa sekọnd 30.',
+  'nav.currency': 'Ego',
+  'nav.language': 'Asụsụ',
+};
+
+const dictionaries: Record<Locale, Record<MarketplaceTranslationKey, string>> = {
+  en,
+  yo,
+  ha,
+  ig,
+};
+
+/** Translate `key`, replacing `{name}` placeholders from `vars`. */
+export function translate(
+  locale: Locale,
+  key: MarketplaceTranslationKey,
+  vars: Record<string, string | number> = {},
+): string {
+  const template = dictionaries[locale]?.[key] ?? en[key] ?? key;
+  return template.replace(/\{(\w+)\}/g, (match, name: string) =>
+    vars[name] === undefined ? match : String(vars[name]),
+  );
+}
+
+export function isLocale(value: unknown): value is Locale {
+  return typeof value === 'string' && (LOCALES as readonly string[]).includes(value);
+}

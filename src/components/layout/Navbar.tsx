@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Activity, Menu, X } from 'lucide-react';
+import MarketplacePreferenceControls from '@/components/marketplace/MarketplacePreferenceControls';
 
 const navLinks = [
   { href: '/marketplace', label: 'Marketplace' },
@@ -64,6 +65,7 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-3">
+          <MarketplacePreferenceControls />
           <div
             className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
             style={{
@@ -97,6 +99,7 @@ export default function Navbar() {
           style={{ borderColor: 'rgba(255,255,255,0.06)' }}
         >
           <div className="px-5 py-4 space-y-1">
+            <MarketplacePreferenceControls className="mb-2" />
             {navLinks.map((link) => (
               <Link
                 key={link.href}
