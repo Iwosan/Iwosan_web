@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState, useEffect, type ReactNode } from 'react';
 import { ToastProvider } from '@/components/ui/Toast';
+import { MarketplacePreferencesProvider } from '@/context/MarketplacePreferences';
 import { useAuthStore } from '@/store/authStore';
 import { setSentryUser, clearSentryUser } from '@/lib/sentry';
 
@@ -26,8 +27,10 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
-        <SentryUserSync />
-        {children}
+        <MarketplacePreferencesProvider>
+          <SentryUserSync />
+          {children}
+        </MarketplacePreferencesProvider>
       </ToastProvider>
     </QueryClientProvider>
   );
